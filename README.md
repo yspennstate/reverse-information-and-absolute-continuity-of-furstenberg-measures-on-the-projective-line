@@ -8,4 +8,4 @@ Let a finitely supported probability measure on PSL2(R) generate a Zariski dense
 
 Paper: [Paik_Shmalo_Furstenberg.pdf](Paik_Shmalo_Furstenberg.pdf)
 
-DOI: [10.5281/zenodo.25153964](https://doi.org/10.5281/zenodo.25153964)
+DOI: [10.5281/zenodo.25153963](https://doi.org/10.5281/zenodo.25153963)
