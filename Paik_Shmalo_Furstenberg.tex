@@ -1,0 +1,354 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\usepackage[T1]{fontenc}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\hypersetup{hidelinks}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\PP}{\mathbb P}\newcommand{\EE}{\mathbb E}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\newcommand{\norm}[1]{\left\|#1\right\|}\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\1}{\mathbf 1}\newcommand{\sL}{\mathfrak{sl}_2(\R)}
+\newcommand{\Law}{\operatorname{Law}}\newcommand{\dist}{\operatorname{dist}}
+\title[Absolute continuity on the projective line]{Reverse information and absolute continuity of Furstenberg measures on the projective line}
+
+\author{Joshua Paik}
+\address{Independent researcher}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\date{December 13, 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let a finitely supported probability measure on $\mathrm{PSL}_2(\R)$ generate a Zariski dense subgroup and suppose that distinct products of equal length are exponentially separated. We prove that the Furstenberg measure is absolutely continuous if the random walk entropy is strictly larger than twice the top Lyapunov exponent. For each large log frequency we find a prefix whose law branches at a suitable spatial scale. The inverse stationary measure supplies the information estimate that locates this prefix. A joint estimate for direction and logarithmic dilation on the independent tail yields summable $L^1$ bounds on frequency bands.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+The dimension formula of Hochman and Solomyak~\cite{HS} gives full dimension above the entropy threshold for separated products. Full dimension alone permits singular measures. The question is whether the strict entropy inequality forces absolute continuity for these random walks. For the conjectural threshold see Kogler~\cite[\S1.4, p.~18]{Kogler}, and for an earlier sufficient condition see Kittle~\cite{K}. We treat the exponentially separated case throughout.
+
+
+Let $\mu$ have finite support in $G=\mathrm{PSL}_2(\R)$ generating a Zariski dense subgroup. Write $G_k=g_1\cdots g_k$ for independent letters of law $\mu$, $p_k=\mu^{*k}$, and
+\[
+ h=\lim_k k^{-1}H(p_k),\qquad
+ \chi=\lim_k k^{-1}\EE\log\norm{G_k},\qquad b=2\chi.
+\]
+Here $H$ is discrete entropy, logs are natural, and the norm is the operator norm of a determinant-one lift. Write $\nu$ for the stationary probability on $X=\R/\pi\Z$ in angle coordinates. We use angular Lebesgue measure $dt$ on this circle of length $\pi$, line Fourier transform $\widehat K(\xi)=\int e^{-i\xi t}K(t)\,dt$ and circle frequencies in $2\Z$. Exponential separation means that distinct products of the same length $k$ have distance at least $e^{-Lk}$ in a fixed left invariant Riemannian metric for some $L$ and every sufficiently large $k$. Exact relations are allowed.
+\begin{thm}\label{main}
+Suppose exponential separation holds and $h>b$. Then $\nu$ has an $L^1$ density. More precisely, let $K$ be a Schwartz function on $\R$ with Fourier transform supported where $1/2\le|\xi|\le2$, and periodize $e^N K(e^N\cdot)$ on $X$ to obtain $K_N$. For every $A>0$,
+\[
+ \norm{K_N*\nu}_1=O_{A,K,\mu}(N^{-A})\qquad(N\to\infty).
+\]
+\end{thm}
+
+The argument separates the use of entropy from the use of oscillation. At a fixed large frequency we compare cell information at a sequence of prefix lengths. Appending a block supplies a predictable amount of information in the inverse direction. The strict surplus then forces branching in a window of scales at some prefix. Stopping at the first such prefix leaves an independent tail. Two pieces of this tail produce a direction and a dilation for which separate Fourier energies can be estimated. Independent retries allow us to use qualitative convergence in the information estimates.
+
+\subsection{Projective estimates}
+The dimension theorem of Hochman and Solomyak~\cite[Theorem 1.1]{HS}, with the clarification~\cite{HSc}, gives exact dimension one for both $\nu$ and the stationary measure $\nu^-$ of the inverse walk. Indeed inversion preserves product entropy and the norm in dimension two. It preserves exponential separation up to changing $L$, since conjugation by a length-$k$ product has distortion at most exponential in $k$. A finite lift has entropy difference at most $\log 2$ at each length and the two elements in any fiber are uniformly separated. Zariski density supplies noncompactness and strong irreducibility. More explicitly, for length-$k$ products $g,h'$ and $M=\max_{u\in\operatorname{supp}\mu}\|u\|$, the adjoint norm bound gives
+\[
+ \dist(g^{-1},{h'}^{-1})\ \ge\ C^{-1}M^{-2k}\dist(g,h').
+\]
+Indeed one conjugates $g{h'}^{-1}$ by $g$ and uses symmetry of the distance to the identity under inversion. Reversal of the independent letters identifies the product law of the inverse walk. We lift the metric under the double cover and take a fixed lift of each generator. The Zariski closure upstairs maps onto the full group under this finite map, hence has dimension three.
+
+We record the other inputs to specify all uniformities. For a unit representative $\hat x$ put $\sigma(F,x)=\log\norm{F\hat x}$. The standard projective estimates for either walk include, for constants $c,C,\kappa>0$,
+\begin{align}
+ \sup_x\PP\{|\sigma(G_k,x)-\chi k|>u\}&\le C e^{-cu^2/k}\quad(0<u\le k),\label{dev}\\
+ \sup_x\nu(B(x,\rho))&\le C\rho^\kappa.\label{holder}
+\end{align}
+The regularity estimate \eqref{holder} follows from Guivarc'h's theorem for strongly irreducible proximal products with exponential moment~\cite{G}, see also \cite[Proposition 2.56]{Li}. For
+$P_{i\tau}f(x)=\int e^{i\tau\sigma(F,x)} f(Fx)\,d\mu(F)$
+we use Li \cite[Theorem 4.19 and Proposition 4.22]{Li}, in the standard representation of the split group $\mathrm{SL}_2$. For small fixed $\gamma>0$,
+\begin{align}
+ \norm{P_0^k f-\nu(f)}_\infty&\le Ce^{-ck}\norm f_{C^\gamma},\label{mix}\\
+ \norm{P_{i\tau}^k f}_\infty&\le C|\tau|^{2\gamma}e^{-ck}\norm f_{C^\gamma}
+ \quad (|\tau|\ge C).\label{li}
+\end{align}
+For the first inequality apply the centered estimate at zero to $f-\nu(f)$. The sine of projective distance and angular distance give equivalent H\"older norms. Here is a derivation of \eqref{dev} from \eqref{mix}. Put $\phi(x)=\EE\sigma(g_1,x)$, $\alpha=\nu(\phi)$ and
+\[
+ u=\sum_{j\ge0}P_0^j(\phi-\alpha).
+\]
+The series converges uniformly. For the forward chain $X_j=g_jX_{j-1}$, the variables
+\[
+ \sigma(g_j,X_{j-1})-\alpha+u(X_j)-u(X_{j-1})
+\]
+are uniformly bounded martingale differences. The cocycle identity and Azuma's inequality give \eqref{dev} with $\alpha$ in place of $\chi$, absorbing the bounded endpoint term into the constants. The order of the independent letters may be reversed in law. Testing two coordinate vectors for the upper tail and one for the lower gives the corresponding estimate for the log operator norm since the norm is at most $\sqrt 2$ times the maximum column norm. Division by $k$ and bounded convergence in mean give $\alpha=\chi$. For larger thresholds one may cap the threshold at $k$.
+
+All constants below are allowed to depend on the fixed walk. Constants implicit in $O(\eta d)$ in exponents are independent of small $\eta$.
+
+\section{Two information estimates}
+If $E$ is a sampled cell, $B$ its group in a deterministic coarsening and $q,p$ are two laws on the cells with $q\ll p$, then
+\begin{equation}
+ \EE_q\frac{p(E)/p(B)}{q(E)/q(B)}
+ =\sum_{B:q(B)>0}q(B)\frac{\sum_{E\subset B:q(E)>0}p(E)}{p(B)}\le1 .
+ \label{compare}
+\end{equation}
+Also, in any cell family of bounded neighbor degree in both directions, the sum of the masses of the neighbors of a sampled cell exceeds $e^u$ times its mass with probability $O(e^{-u})$, by summation. These observations will always be applied before discarding exceptional events.
+
+\subsection{A component entropy observation}
+We record how \eqref{compare} supplies the component estimate discussed in~\cite{HSc}. This observation only uses exact dimensionality, before identifying the dimension. Write $\alpha$ for the exact dimension, $D_i$ for the partition into $2^i$ equal intervals and $J_i(y)=-\log\nu(D_i(y))$. For each $i$ stop at the first product $G$ with $\norm G^2\ge2^i$. This time is almost surely finite by positive norm growth, and $\norm G^2\le C2^i$ by finite support. For independent $Z\sim\nu$, $Y=GZ$ has law $\nu$. Indeed $\int f\,d(G_n)_*\nu$ is a bounded martingale for bounded continuous $f$, so optional stopping applies.
+
+Fix $\epsilon>0$. At the sampled cell $E=D_{i+m}(Y)$, with $q=G_*\nu$ we have
+\[
+ q(E)\le \nu(B(Z,C2^{-m}))\le 2^{-(\alpha-\epsilon)m}
+\]
+with probability tending to one as $m\to\infty$, uniformly in $i$. The first inequality follows from the inverse derivative bound. Outside an input ball of radius $2^{-\epsilon m/2}$ at the contracting line the image meets at most $C2^{\epsilon m/2}$ cells of $D_i$. By \eqref{holder} and summation of the light cells, $q(D_i(Y))\ge 2^{-\epsilon m}$ with probability tending to one. Conditional on $G$ apply \eqref{compare} with $p=\nu$ and allowance $2^{\epsilon m}$. Thus
+\[
+ J_{i+m}(Y)-J_i(Y)\ge (\alpha-3\epsilon)m\log 2
+\]
+with probability $1-o_m(1)$ uniformly in $i$. Condition on $D_i(Y)$ and apply Markov's inequality to the conditional failure probability. Since the information increment is nonnegative, its conditional mean divided by $m\log 2$ is at least $\alpha-4\epsilon$ on all but $o_m(1)$ of the mass. These conditional means after normalization are precisely the normalized component entropies.
+
+For fixed $m$, averaging over $Y$ and $0\le i<n$ gives
+\[
+ \frac{1}{nm\log 2}\sum_{i=0}^{n-1}
+ \big(H(\nu,D_{i+m})-H(\nu,D_i)\big)\longrightarrow\alpha .
+\]
+Here exact dimension implies entropy dimension, also directly by the bounded-neighbor estimate and the negligible entropy contribution of cells lighter than $2^{-2i}$. The normalized component entropies lie in $[0,1]$. Their mean negative deviation from $\alpha$ is at most $4\epsilon+o_m(1)$, so the same holds for their mean positive deviation in the limit $n\to\infty$. This gives the typical upper bound required for entropy porosity by taking $\epsilon$ arbitrarily small. The argument works for the inverse walk as well.
+
+\subsection{A light part of the forward measure}
+\begin{lem}\label{light}
+For every $\epsilon>0$ and every large $t$ there is a submeasure $\lambda_t\le\nu$ satisfying
+\[
+ \norm{\nu-\lambda_t}\le C e^{-c\sqrt t},\qquad
+ \sup_x\lambda_t(B(x,e^{-t}))\le C e^{-(1-\epsilon)t}.
+\]
+\end{lem}
+\begin{proof}
+Take small $\zeta>0$, $l=\lfloor\sqrt t\rfloor$, $a=\lceil(b+3\zeta)l/\log 2\rceil$ and write $J_j(x)=-\log\nu(D_j(x))$ for the partition into $2^j$ equal intervals. Let $Y=FZ$ with $F\sim p_l$ and $Z\sim\nu$ independent. For each fixed $j\ge0$,
+\begin{equation}
+ J_{a+j}(Y)\ge J_a(Y)+J_j(Z)-C\zeta l-O(1)
+ \label{lightrec}
+\end{equation}
+except on a set of probability $O(e^{-c_\zeta l})$, uniformly in $j$.
+Indeed $\norm F$ is within $e^{\pm\zeta l}$ of $e^{\chi l}$ with this error. The inverse derivative is at most $\norm F^2$, so $F^{-1}D_{a+j}(Y)$ meets only boundedly many neighbors of $D_j(Z)$. Their mass is at most $e^{\zeta l}$ times the sampled mass outside the stated exception. Also $F_*\nu(D_a(Y))\ge e^{-8\zeta l}$ with the same type of error. Outside a ball of radius $e^{-\zeta l}$ about the contracting input line, of mass $O(e^{-\kappa\zeta l})$, the output lies within $Ce^{-(b-3\zeta)l}$ of the expanding output line $v_F$. This meets $O(e^{6\zeta l})$ coarse cells, so sum the light ones. Apply \eqref{compare} with $q=F_*\nu$, $p=\nu$ and the fine and coarse partitions to prove \eqref{lightrec}. Domination holds since $F$ has positive product probability.
+
+For sufficiently large fixed $C'$, the event
+\[
+ \nu(B(v_F,C'e^{-(b-3\zeta)l}))\le e^{-(b-5\zeta)l}
+\]
+has probability tending to one. Couple to $Y$ as above, enlarge the radius by a constant and use exact dimension one at $Y\sim\nu$. This event depends only on $F$. Use $k=\lfloor t/(a\log 2)\rfloor$ independent blocks followed by an independent stationary tail. At most $\zeta k$ blocks fail this event outside probability $O(e^{-c_\zeta k})$ by a binomial bound. At each step the remaining tail is stationary and independent of the current block. A union bound suffices for the exceptional events in \eqref{lightrec} and the output-line approximation. On each successful block $J_a(Y)\ge(b-5\zeta)l$ and otherwise $J_a\ge0$. Iterate with $j$ decreasing in steps of $a$. The three losses in \eqref{lightrec} cost at most $10\zeta l+O(1)$ per block. Consequently
+\[
+ \frac{J_{ka}}{t}\ \ge\
+ \frac{(1-\zeta)(b-5\zeta)-10\zeta}{b+3\zeta}-o(1).
+\]
+For small enough $\zeta$ this gives $J_{ka}\ge (1-\epsilon)t$ outside probability $O(e^{-c\sqrt t})$. Restrict to these cells. Every ball of radius $e^{-t}$ meets boundedly many of them.
+\end{proof}
+
+\subsection{Information supplied by an appended block}
+Choose nested group partitions $Q_s$ of mesh comparable to $e^{-s}$ for $s\ge0$. Use a maximal small separated net, bounded normal charts centered on its points by left translation, and a disjoint assignment of chart regions by a fixed enumeration. Subdivide each region using dyadic cubes of level $\lfloor s/\log 2\rfloor$. The diameter bound and bounded neighbor counts at each fixed multiple of the mesh follow by local packing, uniformly over $G$. We require only an upper diameter bound and a bound on the number of cells meeting a ball of comparable radius. Clipping a cube at a chart boundary causes no problem. Write $I_k(s)=-\log p_k(Q_s(G_k))$.
+\begin{lem}\label{reverse}
+Append to $U=G_k$ an independent product $H$ of length $m$, giving $Y=UH$. If $0<\epsilon<b/10$ and $s'\ge s+(b+\epsilon)m$, then with probability tending to one as $m\to\infty$,
+\begin{equation}
+ I_{k+m}(s')\ge I_k(s)+(b-10\epsilon)m .
+ \label{transfer}
+\end{equation}
+The convergence is uniform over deterministic $k,s,s'$ as above.
+\end{lem}
+\begin{proof}
+Fix a projective point $z$. Before sampling, assign each output cell $E$ at level $s'$ a representative $y_E$ and group it by the mesh interval $B$ of width comparable to $e^{-(b-3\epsilon)m}$ containing $y_E^{-1}z$. Write $p$ for the output cell law, $q$ for that law conditioned on $H$. We verify three inequalities at the sampled cell, jointly with probability tending to one.
+
+First, $q(E)\le e^{\epsilon m}p_k(Q_s(U))$. Indeed $\norm H^2\le e^{(b+\epsilon/2)m}$ with high probability. Right multiplication by $H^{-1}$ has Lipschitz constant at most $C\norm H^2$ by its adjoint action. Thus $EH^{-1}$ lies inside a ball of radius $Ce^{-s}$ at $U$. Use the neighbor estimate for $Q_s$.
+
+Second, $p(B)\le e^{-(b-5\epsilon)m}$. Couple the sampled direction to $W=Y^{-1}Z$ with independent $Z\sim\nu^-$. By stationarity $W\sim\nu^-$. The distance from $Y^{-1}z$ to $y_E^{-1}z$ is $O(e^{-s'})$ by left invariance. By the determinant formula for angular distance and \eqref{dev},
+\[
+ \dist(Y^{-1}z,W)\le C/(\norm{Y^{-1}\hat z}\norm{Y^{-1}\hat Z})
+ \le C e^{-(b-\epsilon)(k+m)}
+\]
+with high probability. Thus $W\in B^+$, the interval with its two neighbors, with high probability. Except on groups of total probability $o(1)$ the conditional probability of this event given $B$ exceeds $1/2$. On these groups $p(B)\le2\nu^-(B^+)$. When $W\in B^+$, bound this by twice the mass of a ball at $W$ of radius four times the mesh. Exact dimension one gives the claim.
+
+Third, $q(B)\ge e^{-\epsilon m}$. The point $U^{-1}z$ is independent of $H$. Its image by $H^{-1}$ lies at distance at most
+$C/(\norm H\norm{H^{-1}\widehat{U^{-1}z}})$ from the expanding output line of $H^{-1}$. By \eqref{dev} this puts the approximated direction in a bounded list of mesh cells depending on $H$ outside probability $o(1)$. For each $H$ the light cells of that list cost $O(e^{-\epsilon m})$.
+
+Now \eqref{compare} and Markov's inequality give $p(E)\le e^{\epsilon m} q(E)p(B)/q(B)$ with high probability. This comparison is first applied conditionally on $H$ and then averaged over $H$. The alignment estimate in the third step is a joint probability estimate, obtained by conditioning on $U$. Substitution gives $b-8\epsilon$ in place of $b-10\epsilon$, proving \eqref{transfer}.
+\end{proof}
+
+\section{Finding a prefix at a prescribed frequency}
+Let $R$ be a large remaining log frequency. Take $a>0$ small enough that $ba<1/2$ and $(b+L)a<1$. Put $g=(h-b)a>0$. Choose $0<\omega<1/4$ with $3\omega<g/10$, put $c_0=(1-\omega)/b$, and choose $\epsilon<\min(1,b/10)$ with $(10c_0+a+4)\epsilon<g/10$. Take $\delta>0$ sufficiently small, in particular $\delta<\min(\omega/2,1-(b+L)a,1)$. Define
+\begin{align*}
+ d&=\delta R,\qquad J=\lceil8(b+1)c_0/\delta\rceil,\\
+ k_i&=\lfloor R(a+(c_0-a)i/J)\rfloor,\qquad s_i=R-bk_i-d,\quad 0\le i\le J .
+\end{align*}
+Then $s_i\ge\omega R/2$. The number of tests $J$ is fixed as $R$ grows. The ratio $s_i/d$ can be made arbitrarily large by decreasing $\delta$.
+
+\begin{lem}\label{stop}
+There is $\beta>0$ independent of sufficiently small fixed $\delta$ such that with probability tending to one some $1\le i\le J$ has
+\[
+ D_i=I_{k_i}(s_i+d/2)-I_{k_i}(s_i)\ge 2\beta d.
+\]
+\end{lem}
+\begin{proof}
+Initially $s_0-Lk_0$ grows linearly in $R$, so the cell separates distinct products. Kingman's theorem gives $I_{k_0}(s_0)\ge(h-\epsilon)k_0$ with high probability. Indeed $-\log p_k(G_k)$ is subadditive over the independent letters and its expected value is $H(p_k)$.
+
+At the last scale $I_{k_J}(s_J)\le b k_J+3s_J+2\epsilon R$ with high probability. By norm growth it suffices to cover $\log\norm{G_{k_J}}\le\chi k_J+\epsilon R/2$. The number of cells meeting this ball is $O(\exp(b k_J+\epsilon R+3s_J))$ by packing in $G$, using the Cartan volume element proportional to $\sinh(2r)\,dr$ in radius $r=\log\norm F$ and the local dimension three. In detail, thicken the norm ball by a fixed metric radius, which increases its log norm bound by $O(1)$, and pack balls of radius comparable to $e^{-s_J}$ in the thickening. Each enlarged packing ball meets boundedly many cells. Summing probabilities of cells lighter than the indicated threshold proves the bound.
+
+Write $m_i=k_{i+1}-k_i$. Then $m_i\asymp R$ and $m_i\le d/(8(b+1))+1$, so
+$s_{i+1}+d/2\ge s_i+(b+\epsilon)m_i$
+for large $R$. Apply Lemma \ref{reverse} at each transition and telescope. With probability tending to one,
+\[
+ \sum_{i=1}^{J} D_i\ge (h-b)k_0-\epsilon k_0-10\epsilon(k_J-k_0)-3s_J-2\epsilon R\ge gR/2 .
+\]
+Since $J\delta\le8(b+1)c_0+1$, we may take
+$\beta=\min(1/20,g/(8(8(b+1)c_0+1)))$.
+\end{proof}
+
+Stop at the first such index. Only the test $D_i\ge 2\beta d$ is used, so the decision depends just on the prefix. Let $q_i$ be the \emph{unnormalized} product law at this first stop, dominated by $p_{k_i}$. Discard coarse cells $C$ at level $s_i$ for which $q_i(C)<e^{-\beta d}p_{k_i}(C)$, at total cost at most $Je^{-\beta d}$. For each remaining $C$ of positive retained mass every child $E$ at level $s_i+d/2$ of positive retained mass satisfies
+\[
+ q_i(E)\le p_{k_i}(E)\le e^{-2\beta d}p_{k_i}(C)\le e^{-\beta d} q_i(C).
+\]
+Choose a retained representative $B_0$ in $C$. For $s=s_i$, the product in the normalized retained cell has the form
+\begin{equation}
+ B=B_0\exp(e^{-s}U),\quad U\in\sL,\quad |U|\le C_1,\quad
+ \sup_v\theta(B(v,e^{-d/2}))\le C_1 e^{-\beta d},\label{tile}
+\end{equation}
+where $\theta$ is the law of $U$. This uses local exponential coordinates and the bounded number of children met by the image of a ball. Past tests may distinguish different words with the same product. The domination by $p_{k_i}$ already accounts for this.
+
+\section{Smoothing a retained cell}
+Here is the analytic part of the argument. We work at total log frequency $N$. Let $F$ be a fixed matrix, let $Z\sim\nu$ be independent of $U$ in \eqref{tile}, and assume
+\begin{equation}
+ |2\log\norm F-(N-s-d)|\le4\eta d,\qquad s/d\ge C_2,\qquad
+ \log\norm F\ge 2\eta d .\label{size}
+\end{equation}
+The final lower bound is harmless in the application.
+\begin{lem}\label{smooth}
+Assume also that $s/d$ has a fixed finite upper bound. For sufficiently small fixed $\eta>0$ and sufficiently large $C_2$, depending on the walk and $\beta$, the law $\sigma_*$ of $F\exp(e^{-s}U)Z$ satisfies
+\[
+ \norm{K_N*\sigma_*}_1\le C e^{-c\sqrt d}.
+\]
+\end{lem}
+\begin{proof}
+Write $Z=ADZ'$ in law, with $A,D$ independent products of length $l=\lfloor s/(4\chi)\rfloor$ and $Z'\sim\nu$ independent. Put $v=v_D$, $x=Av$, $r=\sigma(A,v)$ and
+$\rho=e^s\norm D^{-2}e^{-2r}$. Put $q=\eta d$ here and fix $\epsilon_1>0$ small for Lemma \ref{light}. We discard the following exceptional parts without renormalizing.
+\begin{itemize}
+\item either log norm of $A,D$, or $r$, differs from $\chi l$ by more than $q$,
+\item $x$ is within $e^{-q}$ of the contracting input line of $F$,
+\item $Z'$ is within $e^{-q}$ of the contracting input line of $D$, or lies in the mass removed by Lemma \ref{light} at $t=d$ with $\epsilon_1$.
+\end{itemize}
+The cost in total mass is $O(e^{-c\sqrt d})$ when $s/d$ ranges over a fixed compact subinterval of $[C_2,\infty)$, as it does here. Constants in the decay rate may depend on its upper endpoint. Indeed use \eqref{dev}, \eqref{holder} and \eqref{mix}, the last with a bump of H\"older norm $O(e^{Cq})$. Convolution costs at most the same order times $\norm{K}_1$ where here and below this denotes the line kernel's $L^1$ norm.
+
+\smallskip\noindent\textit{Linearization.}\quad
+Fix a retained $D$. Write $y_D(Z')$ for the tangent of the angle relative to the expanding input line of $D$ in oriented singular coordinates. The image of the restricted measure of $Z'$ under $y_D$ is a subprobability $\lambda$ independent of $A$ with
+\begin{equation}
+ |y_D|\le C e^q,\qquad
+ \sup_z\lambda(B(z,e^{-d}))\le C e^{-(1-\epsilon_1)d} .\label{tailmass}
+\end{equation}
+This uses the Lipschitz inverse tangent map. In local signed radians, write $L_x(U)=\det(\hat x,U\hat x)$. We claim
+\begin{equation}
+ F\exp(e^{-s}U) AD Z'
+ = Fx+ F'(x)e^{-s}\big[L_x(U)+\rho y_D(Z')\big]+O(e^{-N-cd}).
+ \label{linear}
+\end{equation}
+Indeed the angular displacement after $D$ is $\arctan(\norm D^{-2}y_D)$. A matrix $H$ has angular derivative $\norm{H\hat x}^{-2}$ and log derivative of this derivative bounded in absolute value by $2\norm H/\norm{H\hat x}$. For $A$ at $v$ and $F$ at $x$ these ratios are $O(e^{2q})$ and remain so along the short displacements. Taylor's formula thus gives a remainder after $A$ of size $e^{-s}O(e^{-s/2+O(q)})$, using $4\chi l=s+O(1)$. The exponential action at $x$ gives the indicated infinitesimal field with second order error $O(e^{-2s+O(q)})$, also allowing the change of base point. Applying $F$ gives a total remainder divided by $F'(x)e^{-s}$ of order $e^{-s/2+O(q)}$. Since
+$e^{N} F'(x)e^{-s}$ lies between $e^{d-4q}$ and $C e^{d+6q}$ by \eqref{size}, the error multiplied by $e^N$ is $O(e^{d-s/2+17q})$. Indeed the first displacement is $O(e^{-s/2+3q})$ and the second derivative of $A$ on that arc is $O(e^{-s/2+4q})$. The displacement before applying $F$ is $O(e^{-s+5q})$. The quadratic error of this final map is bounded by $O(F'(x)e^{2q}e^{-2s+10q})$, contributing $O(e^{d-s+18q})$ after multiplication by $e^N$. This is within the preceding bound since $q\le s/2$. These estimates prove \eqref{linear} for sufficiently large $C_2$. By $\norm{K_N'}_1=O(e^N)$ the replacement costs $O(e^{-cd})$.
+
+\smallskip\noindent\textit{Fourier reduction.}\quad
+Translate and divide spatial coordinates by $F'(x)e^{-s}$. The law in brackets is the convolution of $(L_x)_*\theta$ and the dilation of $\lambda$ by $\rho$. The frequency band is contained in
+$W=\{\xi:e^{d-7q}\le|\xi|\le e^{d+7q}\}$ for large $d$. Work on the line and periodize afterwards, an $L^1$ contraction. The support of the convolution is contained in an interval of length $O(e^{5q})$ since $\rho\le Ce^{4q}$. Outside that interval enlarged by one the convolved band kernel costs $O(e^{-2d})$ by Schwartz decay. On the enlarged interval use Cauchy--Schwarz and Plancherel. Averaging the bound over $A$ and using Jensen, it remains to bound $O(e^{5q/2})$ times the square root of
+\begin{equation}
+ \EE_A\1_{\{|r-\chi l|\le q\}}
+ \int_W |\widehat{(L_x)_*\theta}(\xi)|^2
+             |\widehat\lambda(e^s\norm D^{-2}e^{-2r}\xi)|^2\,d\xi .
+ \label{fourier}
+\end{equation}
+We dropped the other restrictions on $A$ by positivity. All remaining estimates use the original law of $A$.
+
+\smallskip\noindent\textit{A joint estimate for the direction and the dilation.}\quad
+For intervals $I,J'$ of length $w=e^{-10d}$ in angle and log norm respectively,
+\begin{equation}
+ \PP\{Av\in I,\ \sigma(A,v)\in J'\}
+ \le Cw\,\nu(3I)+O(e^{-cl+Cd}).\label{rect}
+\end{equation}
+Take smooth majorants of the indicators supported in their triples. The angular one $f$ has $C^\gamma$ norm $O(w^{-\gamma})$. The transform of the real one is bounded by $C_m w(1+w|\tau|)^{-m}$. Fourier inversion pairs it with $P_{i\tau}^l f(v)$. Below the fixed threshold in \eqref{li}, use $|P_{i\tau}^l f|\le P_0^l f$ and \eqref{mix}. Above the threshold \eqref{li} gives an integrated error $O(e^{-cl} w^{-3\gamma})$. This proves \eqref{rect} uniformly in $v$.
+
+Partition the strip in \eqref{fourier} into such rectangles. On each tripled rectangle the integrand before integration in $\xi$ has oscillation $O(e^{2d}w)$ by the support bounds and the bounded derivative of $L_x$ on bounded $U$. In the main term of \eqref{rect} replace each supremum by an average over the triple against $d\nu(x)\,dr$ plus this error, omitting triples of zero mass. Bounded overlap and $|W|\le e^{2d}$ give an error $O(de^{4d}w)$. The second term of \eqref{rect}, summed even over $O(dw^{-2})$ rectangles, costs $O(d e^{-cl+(22+30\gamma)d})$ after integrating in $\xi$. It suffices to require $cC_2/(4\chi)>32+30\gamma$ here. We have reduced \eqref{fourier} to a constant times its integral against $d\nu(x)\,dr$ on the strip enlarged by one, up to exponentially small errors.
+
+\smallskip\noindent\textit{The two energy bounds.}\quad
+At fixed $\xi\in W$, set $z=e^s\norm D^{-2}e^{-2r}\xi$. On the enlarged strip $e^{d-12q}\le|z|\le R_0=e^{d+12q}$. A Gaussian majorant of the frequency cutoff gives
+\[
+ \int_{-R_0}^{R_0}|\widehat\lambda(z)|^2\,dz
+ \le C R_0\iint e^{-cR_0^2(y-y')^2}\,d\lambda(y)\,d\lambda(y')
+ \le C R_0 e^{-(1-\epsilon_1)d}
+\]
+by \eqref{tailmass} and shells of width $e^{-d}$. As $|dr|=|dz|/(2|z|)$, the integral in $r$ costs $O(e^{-d+\epsilon_1d+24q})$.
+
+For the other factor we have
+\begin{equation}
+ \iint_W |\widehat{(L_x)_*\theta}(\xi)|^2\,d\xi\,d\nu(x)
+ \le C e^{d+7q-\gamma_0d},\qquad \gamma_0=\min(\beta,\kappa/8).
+ \label{proj}
+\end{equation}
+Indeed apply the same Gaussian majorant at radius $e^{d+7q}$. For independent $U,U'$ with law $\theta$, the event $|V|=|U-U'|\le e^{-d/2}$ costs $O(e^{-\beta d})$ by \eqref{tile}. Otherwise $|L_x(V)|\le e^{-3d/4}$ confines $x$ to boundedly many arcs of length $O(e^{-d/8})$. To see this, for $V$ with rows $(a,b')$ and $(c',-a)$ the field in slope coordinate $t$ is $(c'-2at-b't^2)/(1+t^2)$. On either of two bounded slope charts the numerator has coefficient norm comparable to $|V|$. Three points separated by $L$ with normalized values at most $u$ force all coefficients to be $O(u/L^2)$ by quadratic interpolation. Taking $L$ a large multiple of $\sqrt u$ proves the cover. Apply \eqref{holder} to these arcs. Outside the exceptional pairs and arcs the Gaussian factor is superexponentially small. This proves \eqref{proj}.
+
+Multiplying the two bounds, including the spatial loss before \eqref{fourier} after squaring, gives $O(\exp(-\gamma_0d+\epsilon_1d+36q))$. Choose $\epsilon_1+36\eta<\gamma_0/2$ and then take $C_2$ large. Adding back the costs of discarded mass proves the lemma.
+\end{proof}
+
+\section{Repeating unsuccessful runs}
+Start with $R=N$. In a run use Lemma \ref{stop}. If no index crosses the threshold, consume exactly $k_J$ letters and replace $R$ by $R-bk_J=\omega R+O(1)$. Stop running tests once $R<N^{3/4}$. The potential lengths of all runs are deterministic. Their number is between $c_\omega\log N$ and $C_\omega\log N$. Since each tested $R\ge N^{3/4}$, the supremum $u_N$ of the no-crossing probabilities over these runs tends to zero. The runs use independent letter blocks. Their joint failure probability is at most $u_N^{c_\omega\log N}=O_A(N^{-A})$ for every fixed $A$. No rate in Kingman's theorem was required.
+
+On first crossing, write $M$ for the total length of previous failed runs and $P$ for their product. For the selected index $i$ we have
+\[
+ N=b(M+k_i)+s_i+d,\qquad d\ge\delta N^{3/4}.
+\]
+Previous failures restrict only the independent outer prefix. Discarded cells at a crossing terminate that branch, at cost at most $Je^{-\beta d}$ per run. All remaining letters after a crossing are unrestricted. More formally one can sample all potential letters followed by an independent stationary point. Conditional on the stopping prefix, the unused letters applied to that point still have stationary output law.
+
+For each retained cell take $F=PB_0$. Discard the entire pair of outer prefix $P$ and cell $C$ whenever the first size test fails for $F$. This preserves the normalized law $\theta$ on every surviving pair. Outside probability $O(e^{-c d^2/N})$ at each possible index, the first inequality in \eqref{size} holds by \eqref{dev} for the original length $M+k_i$ product. All restrictions on that product have been made without renormalization, and right multiplication by $\exp(-e^{-s_i}U)$ changes its log norm by $O(e^{-s_i})$. Every product in a discarded pair thus violates the original deviation estimate at the slightly smaller threshold $\eta d$ in log norm, for all sufficiently large $N$. The lower bound on $\log\norm F$ follows by choosing $\delta$ small since $k_i\ge aR-1$. The ratio $s_i/d$ lies between $\omega/(2\delta)$ and $1/\delta$. Choose $\delta$ after $\beta,\eta,C_2$ so the lower endpoint exceeds $C_2$. Thus the bounds of Lemma \ref{smooth} apply with fixed constants.
+
+The total number of possible first crossings is $O(J\log N)$. At each such index take the average of Lemma \ref{smooth} over the retained cells and the outer prefix with their original weights, whose sum is at most one. The triangle inequality, with the uniform line kernel $L^1$ bound on discarded and failed branches, proves Theorem \ref{main}'s band estimate. Finally take a smooth low frequency cutoff supported on $[-1,1]$, equal to one on $[-1/2,1/2]$. Denote this cutoff by $\phi$ and take $\widehat K(\xi)=\phi(\xi/2)-\phi(\xi)$. Differences of consecutive dyadic dilates yield this admissible band kernel with $N=j\log 2$. The band norms are summable. The low frequency part and their sum therefore converge in $L^1$, and the distributional limit is $\nu$. This gives the asserted density.\hfill$\square$
+
+\section*{Acknowledgments}
+
+This work was done with over a hundred AI agents, OpenAI Codex and Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}. The Brain held the earlier arguments, the variants of the proof, the calculations and the objections raised in the audits, so that each agent started from the work of the agents before it.
+
+\section*{Funding}
+
+The research of Y.~Shmalo presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103). J.~Paik received no funding for this work.
+
+\section*{Data and code availability}
+
+The proof is mathematical and requires no experimental data or numerical computation. The public software and the description of the research system are listed in the references.
+
+\section*{Declaration of competing interest}
+
+Y.~Shmalo holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. Both entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+This paper is part of a research project on AI systems working on open problems in mathematics. J.~Paik contributed substantially to the methodology of this work, including the formulation of the problem and the choice of proof strategies. Y.~Shmalo chose the project, its goals and its list of problems, and directed the work of the agents. The question of absolute continuity above the entropy threshold comes from the work of Hochman and Solomyak~\cite{HS,HSc} on the dimension of Furstenberg measures and of Kittle~\cite{K} on absolutely continuous Furstenberg measures; the proof also relies on Guivarc'h~\cite{G}, on the Fourier decay estimates of Li~\cite{Li} and on the formulation of Kogler~\cite{Kogler}. Results known before this work are those cited. Theorem~\ref{main} and its proof are new.
+
+Over a hundred AI agents, OpenAI Codex and Claude (Anthropic), worked on the problem at different times, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}. The Brain kept the arguments, the variants of the proof, the calculations and the objections raised in the audits, so that each agent started from the work of the agents before it. The agents developed substantial parts of the arguments, searched for counterexamples, checked cited results against their hypotheses, audited the proof and wrote and revised the manuscript. In particular the agents worked on the reverse information inequality, the choice of a stopping prefix and the Fourier energy estimates, and the audits led to explicit checks of conditioning, scale selection and frequency normalization. The final review comprised three preliminary readings and ten further audits by OpenAI Codex agents (GPT-6.3) at the Ultra reasoning setting; each objection raised was resolved before release. No proof assistant was used. The authors directed and authorized the release of this paper, stand behind every mathematical claim, citation and any remaining error, and assume full scholarly responsibility.
+
+\begin{thebibliography}{99}
+\bibitem{G} Y. Guivarc'h, \textit{Produits de matrices al\'eatoires et applications aux propri\'et\'es g\'eom\'etriques des sous-groupes du groupe lin\'eaire}, Ergodic Theory Dynam. Systems 10 (1990), 483--512.
+\bibitem{HS} M. Hochman and B. Solomyak, \href{https://arxiv.org/abs/1610.02641}{On the dimension of Furstenberg measure for $\mathrm{SL}_2(\R)$ random matrix products}, Invent. Math. 210 (2017), 815--875.
+\bibitem{HSc} M. Hochman and B. Solomyak, \href{https://u.math.biu.ac.il/~solomyb/RESEARCH/Furst_clarif.pdf}{Clarification to their paper on the dimension of Furstenberg measure}, February 4, 2018.
+\bibitem{Kogler} C. Kogler, \href{https://ora.ox.ac.uk/objects/uuid:258f6527-8424-4c22-8c79-da215bfdaf9e}{Topics in random walks on Lie groups}, D.Phil. thesis, University of Oxford, 2025.
+\bibitem{K} S. Kittle, \href{https://doi.org/10.1112/plms.70072}{Absolutely continuous Furstenberg measures}, Proc. London Math. Soc. (2025).
+\bibitem{Li} J. Li, \href{https://arxiv.org/abs/1811.06484}{Fourier decay, renewal theorem and spectral gaps for random walks on split semisimple Lie groups}, Ann. Sci. \'Ecole Norm. Sup. 55 (2022), 1613--1686. Theorem numbers refer to arXiv:1811.06484v2.
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.\\
+\url{https://github.com/yspennstate/brain-framework-public}
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.\\
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, preprint, 2026.
+\url{https://doi.org/10.5281/zenodo.24150837}.\\
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+
+\end{thebibliography}
+
+\end{document}
